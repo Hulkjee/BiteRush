@@ -21,6 +21,12 @@ function Hero() {
                     </a>
                 </div>
             </div>
+            <div className="hero-image">
+              <img
+                  src="/images/Hero-food.avif"
+                  alt="Freshly prepared burgers with toppings and drinks"
+              />
+                 </div>
         </section>
     )
 }

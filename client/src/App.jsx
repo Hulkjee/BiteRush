@@ -5,6 +5,8 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Categories from './components/Categories'
+import Meals from './components/Meals'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -13,6 +15,8 @@ function App() {
     <>
       <Navbar />
       <Hero />
+      <Categories />
+      <Meals />
         
       
       
