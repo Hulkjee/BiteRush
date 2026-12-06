@@ -41,7 +41,8 @@
     gap: 12px;
 }
 
-.nav-actions button {
+.nav-actions button,
+.nav-actions a {
     padding: 10px 18px;
     border-radius: 6px;
     font-size: 14px;
@@ -219,7 +220,7 @@
 /* Category card layout */
 .category-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 20px;
 }
 
@@ -245,6 +246,11 @@
     transform: translateY(-5px);
 }
 
+.category-card {
+    color: #17252A;
+    text-decoration: none;
+    cursor: pointer;
+}
 /* Responsive category layout */
 @media (max-width: 1000px) {
     .category-grid {
@@ -360,5 +366,266 @@
 @media (max-width: 600px) {
     .meal-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Shopping cart section */
+.cart-section {
+    padding: 50px 5%;
+    background-color: #DEF2F1;
+}
+
+.cart-section h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.empty-cart {
+    text-align: center;
+    color: #526467;
+    padding: 25px;
+}
+
+.cart-items {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Individual cart items */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #FEFFFF;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+}
+
+.cart-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-info {
+    flex: 1;
+}
+
+.cart-info h3 {
+    margin-bottom: 8px;
+}
+
+.cart-info p {
+    color: #2B7A78;
+    font-weight: bold;
+}
+
+/* Quantity buttons */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.quantity-controls button {
+    background-color: #2B7A78;
+    color: #FEFFFF;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+.quantity-controls button:hover {
+    background-color: #17252A;
+}
+
+.item-total {
+    font-weight: bold;
+    min-width: 70px;
+}
+
+/* Remove button */
+.remove-btn {
+    background-color: transparent;
+    color: #B91C1C;
+    border: 1px solid #B91C1C;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.remove-btn:hover {
+    background-color: #B91C1C;
+    color: #FEFFFF;
+}
+
+/* Cart total and checkout */
+.cart-summary {
+    max-width: 1000px;
+    margin: 25px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FEFFFF;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.cart-summary h3 {
+    font-size: 24px;
+    color: #2B7A78;
+}
+
+.checkout-btn {
+    background-color: #2B7A78;
+    color: #FEFFFF;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.checkout-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cart-btn {
+    font-size: 14px;
+    padding: 10px 18px;
+}
+
+/* Shopping cart on smaller screens */
+@media (max-width: 768px) {
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .cart-item img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .cart-summary {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .checkout-btn {
+        width: 100%;
+    }
+}
+
+/* Login and signup pages */
+.auth-section {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #DEF2F1;
+    padding: 50px 20px;
+}
+
+.auth-card {
+    background-color: #FEFFFF;
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.auth-card h2 {
+    text-align: center;
+    font-size: 30px;
+    color: #17252A;
+    margin-bottom: 12px;
+}
+
+.auth-card p {
+    text-align: center;
+    color: #526467;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Form layout */
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-card label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #17252A;
+    margin-bottom: 8px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #CBD5D5;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #FEFFFF;
+}
+
+.auth-card input:focus {
+    outline: 2px solid #3AAFA9;
+    border-color: #2B7A78;
+}
+
+/* Login and signup buttons */
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #2B7A78;
+    color: #FEFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 5px;
+    transition: background-color 0.2s;
+}
+
+.auth-btn:hover {
+    background-color: #17252A;
+}
+
+/* Link below the form */
+.auth-card .auth-bottom {
+    margin-top: 25px;
+    margin-bottom: 0;
+}
+
+.auth-bottom a {
+    color: #2B7A78;
+    font-weight: bold;
+}
+
+.auth-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive authentication pages */
+@media (max-width: 600px) {
+    .auth-section {
+        padding: 30px 15px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .auth-card h2 {
+        font-size: 26px;
     }
 }

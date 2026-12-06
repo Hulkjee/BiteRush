@@ -1,11 +1,11 @@
+import { Link } from 'react-router-dom'
+
 const categories = [
     { id: 1, name: "Burgers", icon: "🍔" },
     { id: 2, name: "Pizza", icon: "🍕" },
     { id: 3, name: "Pasta", icon: "🍝" },
     { id: 4, name: "Chicken", icon: "🍗" },
-    { id: 5, name: "Salads", icon: "🥗" },
-    { id: 6, name: "Desserts", icon: "🍰" },
-    { id: 7, name: "Drinks", icon: "🥤" }
+    { id: 5, name: "Drinks", icon: "🥤" }
 ]
 
 function Categories() {
@@ -15,11 +15,15 @@ function Categories() {
             <p>Find something you're craving today</p>
 
             <div className="category-grid">
-                {categories.map((category) => (
-                    <div className="category-card" key={category.id}>
+                {categories.map(category => (
+                    <Link
+                        to={`/menu/${category.name.toLowerCase()}`}
+                        className="category-card"
+                        key={category.id}
+                    >
                         <span>{category.icon}</span>
                         <h3>{category.name}</h3>
-                    </div>
+                    </Link>
                 ))}
             </div>
         </section>

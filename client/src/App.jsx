@@ -1,26 +1,59 @@
 import { useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
 import './App.css'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Categories from './components/Categories'
 import Meals from './components/Meals'
+import Cart from './components/Cart'
+import Login from './components/login'
+import Signup from './components/Signup'
 
 function App() {
     const [cart, setCart] = useState([])
 
     // Add a meal to the shopping cart
     function addToCart(meal) {
-        const existingMeal = cart.find(item => item.id === meal.id)
+        setCart(currentCart => {
+            const existingMeal = currentCart.find(
+                item => item.id === meal.id
+            )
 
-        if (existingMeal) {
-            setCart(cart.map(item =>
-                item.id === meal.id
-                    ? { ...item, quantity: item.quantity + 1 }
-                    : item
-            ))
-        } else {
-            setCart([...cart, { ...meal, quantity: 1 }])
-        }
+            if (existingMeal) {
+                return currentCart.map(item =>
+                    item.id === meal.id
+                        ? { ...item, quantity: item.quantity + 1 }
+                        : item
+                )
+            }
+
+            return [...currentCart, { ...meal, quantity: 1 }]
+        })
+    }
+
+    // Increase the quantity of a meal
+    function increaseQuantity(id) {
+        setCart(currentCart => currentCart.map(item =>
+            item.id === id
+                ? { ...item, quantity: item.quantity + 1 }
+                : item
+        ))
+    }
+
+    // Decrease the quantity of a meal
+    function decreaseQuantity(id) {
+        setCart(currentCart => currentCart.map(item =>
+            item.id === id
+                ? { ...item, quantity: item.quantity - 1 }
+                : item
+        ).filter(item => item.quantity > 0))
+    }
+
+    // Remove a meal from the cart
+    function removeItem(id) {
+        setCart(currentCart => currentCart.filter(
+            item => item.id !== id
+        ))
     }
 
     // Count all items in the cart
@@ -33,9 +66,31 @@ function App() {
             <Navbar cartCount={cartCount} />
 
             <main>
-                <Hero />
-                <Categories />
-                <Meals addToCart={addToCart} />
+                <Routes>
+                    {/* Home page */}
+                    <Route path="/" element={
+                        <>
+                            <Hero />
+                            <Categories />
+                            <Meals addToCart={addToCart} />
+                        </>
+                    } />
+
+                    {/* Shopping cart page */}
+                    <Route path="/cart" element={
+                        <Cart
+                            cart={cart}
+                            increaseQuantity={increaseQuantity}
+                            decreaseQuantity={decreaseQuantity}
+                            removeItem={removeItem}
+                        />
+                    } />
+                    {/* Login page */}
+                    <Route path="/login" element={<Login />} />
+                    {/* Signup page */}
+                    <Route path="/signup" element={<Signup />} />
+
+                </Routes>
             </main>
         </>
     )
