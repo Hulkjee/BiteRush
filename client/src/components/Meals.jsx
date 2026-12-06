@@ -33,7 +33,7 @@ const meals = [
     }
 ]
 
-function Meals() {
+function Meals({ addToCart }) {
     return (
         <section className="meals" id="menu">
             <h2>Popular Meals</h2>
@@ -52,7 +52,11 @@ function Meals() {
 
                             <div className="meal-bottom">
                                 <span>${meal.price.toFixed(2)}</span>
-                                <button className="add-btn">
+
+                                <button
+                                    className="add-btn"
+                                    onClick={() => addToCart(meal)}
+                                >
                                     Add to Cart
                                 </button>
                             </div>

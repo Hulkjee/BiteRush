@@ -1,4 +1,4 @@
-function Navbar() {
+function Navbar({ cartCount }) {
     return (
         <header className="navbar">
             <a href="#" className="logo">
@@ -13,7 +13,7 @@ function Navbar() {
             </nav>
 
             <div className="nav-actions">
-                <button className="cart-btn">Cart (0)</button>
+                <button className="cart-btn">Cart ({cartCount})</button>
                 <button className="login-btn">Login</button>
                 <button className="signup-btn">Sign Up</button>
             </div>
