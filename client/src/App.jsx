@@ -6,8 +6,10 @@ import Hero from './components/Hero'
 import Categories from './components/Categories'
 import Meals from './components/Meals'
 import Cart from './components/Cart'
-import Login from './components/login'
+import Login from './components/Login'
 import Signup from './components/Signup'
+import Menu from './components/Menu'
+import About from './components/About'
 
 function App() {
     const [cart, setCart] = useState([])
@@ -67,6 +69,7 @@ function App() {
 
             <main>
                 <Routes>
+
                     {/* Home page */}
                     <Route path="/" element={
                         <>
@@ -74,6 +77,16 @@ function App() {
                             <Categories />
                             <Meals addToCart={addToCart} />
                         </>
+                    } />
+
+                    {/* Full menu page */}
+                    <Route path="/menu" element={
+                        <Menu addToCart={addToCart} />
+                    } />
+
+                    {/* Selected category page */}
+                    <Route path="/menu/:category" element={
+                        <Menu addToCart={addToCart} />
                     } />
 
                     {/* Shopping cart page */}
@@ -85,10 +98,14 @@ function App() {
                             removeItem={removeItem}
                         />
                     } />
+
                     {/* Login page */}
                     <Route path="/login" element={<Login />} />
+
                     {/* Signup page */}
                     <Route path="/signup" element={<Signup />} />
+                    {/* About page */}
+                    <Route path="/about" element={<About />} />
 
                 </Routes>
             </main>

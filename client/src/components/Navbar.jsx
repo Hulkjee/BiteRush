@@ -10,9 +10,9 @@ function Navbar({ cartCount }) {
 
             <nav className="nav-links" aria-label="Main navigation">
                 <Link to="/">Home</Link>
-                <Link to="/#menu">Menu</Link>
+                <Link to="/menu">Menu</Link>
                 <Link to="/orders">My Orders</Link>
-                <Link to="/#about">About</Link>
+                <Link to="/about">About</Link>
             </nav>
 
             <div className="nav-actions">

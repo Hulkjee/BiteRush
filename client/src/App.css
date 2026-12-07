@@ -629,3 +629,80 @@
         font-size: 26px;
     }
 }
+
+/* Back to homepage link */
+.back-home {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.back-home a {
+    background-color: #2B7A78;
+    color: #FEFFFF;
+    padding: 12px 25px;
+    border-radius: 6px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.back-home a:hover {
+    background-color: #17252A;
+}
+
+
+/* About page */
+.about-section {
+    background-color: #DEF2F1;
+    min-height: calc(100vh - 80px);
+    padding: 60px 5%;
+}
+
+.about-section h1 {
+    text-align: center;
+    font-size: 42px;
+    color: #17252A;
+    margin-bottom: 10px;
+}
+
+.about-tagline {
+    text-align: center;
+    color: #2B7A78;
+    font-size: 20px;
+    margin-bottom: 40px;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: auto;
+    background-color: #FEFFFF;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.about-content h2 {
+    color: #2B7A78;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.about-content p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.about-content p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .about-section h1 {
+        font-size: 32px;
+    }
+
+    .about-content {
+        padding: 25px;
+    }
+}
