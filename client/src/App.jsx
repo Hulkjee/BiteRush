@@ -10,6 +10,7 @@ import Login from './components/Login'
 import Signup from './components/Signup'
 import Menu from './components/Menu'
 import About from './components/About'
+import Footer from './components/Footer'
 
 function App() {
     const [cart, setCart] = useState([])
@@ -109,6 +110,8 @@ function App() {
 
                 </Routes>
             </main>
+
+            <Footer />
         </>
     )
 }
