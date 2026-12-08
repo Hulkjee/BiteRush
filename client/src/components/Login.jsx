@@ -1,13 +1,50 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
-function Login() {
+function Login({ setUser }) {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+    const [message, setMessage] = useState('')
+    const [loading, setLoading] = useState(false)
 
-    function handleLogin(event) {
+    const navigate = useNavigate()
+
+    // Log in to the user's account
+    async function handleLogin(event) {
         event.preventDefault()
-        alert("Login will be available when the backend is connected.")
+        setMessage('')
+        setLoading(true)
+
+        try {
+            const response = await fetch(
+                'http://localhost:5001/api/auth/login',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+                }
+            )
+
+            const data = await response.json()
+
+            if (response.ok) {
+                setUser(data.user)
+                navigate('/')
+            } else {
+                setMessage(data.message)
+            }
+
+        } catch {
+            setMessage('Unable to connect to the server.')
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (
@@ -17,28 +54,40 @@ function Login() {
                 <p>Log in to your BiteRush account.</p>
 
                 <form onSubmit={handleLogin}>
-                    <label htmlFor="email">Email Address</label>
+                    <label htmlFor="email">Email</label>
                     <input
-                        type="email"
                         id="email"
+                        type="email"
                         placeholder="Enter your email"
                         value={email}
                         onChange={event => setEmail(event.target.value)}
+                        autoComplete="email"
                         required
                     />
 
                     <label htmlFor="password">Password</label>
                     <input
-                        type="password"
                         id="password"
+                        type="password"
                         placeholder="Enter your password"
                         value={password}
                         onChange={event => setPassword(event.target.value)}
+                        autoComplete="current-password"
                         required
                     />
 
-                    <button type="submit" className="auth-btn">
-                        Login
+                    {message && (
+                        <p className="auth-message" role="alert">
+                            {message}
+                        </p>
+                    )}
+
+                    <button
+                        type="submit"
+                        className="auth-btn"
+                        disabled={loading}
+                    >
+                        {loading ? 'Logging in...' : 'Login'}
                     </button>
                 </form>
 

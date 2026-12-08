@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import './App.css'
 import Navbar from './components/Navbar'
@@ -14,6 +14,52 @@ import Footer from './components/Footer'
 
 function App() {
     const [cart, setCart] = useState([])
+    const [user, setUser] = useState(null)
+
+    // Check if the user is already logged in
+    useEffect(() => {
+        async function checkUser() {
+            try {
+                const response = await fetch(
+                    'http://localhost:5001/api/auth/me',
+                    {
+                        credentials: 'include'
+                    }
+                )
+
+                if (response.ok) {
+                    const data = await response.json()
+                    setUser(data.user)
+                }
+            } catch (error) {
+                console.error('Unable to check login session.', error)
+            }
+        }
+
+        checkUser()
+    }, [])
+
+    // Log out of the current account
+    async function handleLogout() {
+        try {
+            const response = await fetch(
+                'http://localhost:5001/api/auth/logout',
+                {
+                    method: 'POST',
+                    credentials: 'include'
+                }
+            )
+
+            if (response.ok) {
+                setUser(null)
+                setCart([])
+            } else {
+                alert('Unable to log out.')
+            }
+        } catch {
+            alert('Unable to connect to the server.')
+        }
+    }
 
     // Add a meal to the shopping cart
     function addToCart(meal) {
@@ -66,7 +112,11 @@ function App() {
 
     return (
         <>
-            <Navbar cartCount={cartCount} />
+            <Navbar
+                cartCount={cartCount}
+                user={user}
+                handleLogout={handleLogout}
+            />
 
             <main>
                 <Routes>
@@ -101,10 +151,13 @@ function App() {
                     } />
 
                     {/* Login page */}
-                    <Route path="/login" element={<Login />} />
+                    <Route path="/login" element={
+                        <Login setUser={setUser} />
+                    } />
 
                     {/* Signup page */}
                     <Route path="/signup" element={<Signup />} />
+
                     {/* About page */}
                     <Route path="/about" element={<About />} />
 

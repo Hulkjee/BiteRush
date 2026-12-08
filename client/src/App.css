@@ -772,3 +772,37 @@ main {
 .cart-section {
     flex: 1;
 }
+
+/* Authentication messages */
+.auth-card .auth-message {
+    color: #C62828;
+    background-color: #FFEBEE;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.auth-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Logged-in customer */
+.customer-name {
+    color: #FEFFFF;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.logout-btn {
+    background-color: transparent;
+    color: #FEFFFF;
+    border: 1px solid #3AAFA9;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+.logout-btn:hover {
+    background-color: #2B7A78;
+}

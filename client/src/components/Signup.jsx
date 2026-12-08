@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 function Signup() {
     const [name, setName] = useState('')
@@ -7,64 +7,104 @@ function Signup() {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [confirmPassword, setConfirmPassword] = useState('')
+    const [message, setMessage] = useState('')
+    const [loading, setLoading] = useState(false)
 
-    // Check the form before creating an account
-    function handleSignup(event) {
+    const navigate = useNavigate()
+
+    // Register a new user
+    async function handleSignup(event) {
         event.preventDefault()
+        setMessage('')
 
         if (password !== confirmPassword) {
-            alert("Passwords do not match.")
+            setMessage('Passwords do not match.')
             return
         }
 
-        alert("Registration will be available when the backend is connected.")
+        setLoading(true)
+
+        try {
+            const response = await fetch(
+                'http://localhost:5001/api/auth/register',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        fullName: name,
+                        phone,
+                        email,
+                        password
+                    })
+                }
+            )
+
+            const data = await response.json()
+
+            if (response.ok) {
+                alert('Account created successfully!')
+                navigate('/login')
+            } else {
+                setMessage(data.message)
+            }
+
+        } catch (error) {
+            setMessage('Unable to connect to the server.')
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (
         <section className="auth-section">
             <div className="auth-card">
-                <h2>Create an Account</h2>
-                <p>Join BiteRush and enjoy your favorite meals.</p>
+                <h2>Create Account</h2>
+                <p>Join BiteRush and order your favorite meals.</p>
 
                 <form onSubmit={handleSignup}>
-
                     <label htmlFor="name">Full Name</label>
                     <input
-                        type="text"
                         id="name"
+                        type="text"
                         placeholder="Enter your full name"
                         value={name}
                         onChange={event => setName(event.target.value)}
                         autoComplete="name"
+                        maxLength={100}
                         required
                     />
 
                     <label htmlFor="phone">Phone Number</label>
                     <input
-                        type="tel"
                         id="phone"
+                        type="tel"
                         placeholder="Enter your phone number"
                         value={phone}
                         onChange={event => setPhone(event.target.value)}
                         autoComplete="tel"
+                        maxLength={20}
                         required
                     />
 
-                    <label htmlFor="email">Email Address</label>
+                    <label htmlFor="email">Email</label>
                     <input
-                        type="email"
                         id="email"
+                        type="email"
                         placeholder="Enter your email"
                         value={email}
                         onChange={event => setEmail(event.target.value)}
                         autoComplete="email"
+                        maxLength={255}
                         required
                     />
 
                     <label htmlFor="password">Password</label>
                     <input
-                        type="password"
                         id="password"
+                        type="password"
                         placeholder="Create a password"
                         value={password}
                         onChange={event => setPassword(event.target.value)}
@@ -77,19 +117,30 @@ function Signup() {
                         Confirm Password
                     </label>
                     <input
-                        type="password"
                         id="confirmPassword"
+                        type="password"
                         placeholder="Confirm your password"
                         value={confirmPassword}
-                        onChange={event => setConfirmPassword(event.target.value)}
+                        onChange={event =>
+                            setConfirmPassword(event.target.value)
+                        }
                         autoComplete="new-password"
                         required
                     />
 
-                    <button type="submit" className="auth-btn">
-                        Sign Up
-                    </button>
+                    {message && (
+                        <p className="auth-message" role="alert">
+                            {message}
+                        </p>
+                    )}
 
+                    <button
+                        type="submit"
+                        className="auth-btn"
+                        disabled={loading}
+                    >
+                        {loading ? 'Creating Account...' : 'Sign Up'}
+                    </button>
                 </form>
 
                 <p className="auth-bottom">

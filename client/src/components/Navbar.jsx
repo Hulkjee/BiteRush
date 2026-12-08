@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom'
 
-function Navbar({ cartCount }) {
+function Navbar({ cartCount, user, handleLogout }) {
     return (
         <header className="navbar">
-
             <Link to="/" className="logo">
                 Bite<span>Rush</span>
             </Link>
@@ -16,19 +15,34 @@ function Navbar({ cartCount }) {
             </nav>
 
             <div className="nav-actions">
-
                 <Link to="/cart" className="cart-btn">
                     Cart ({cartCount})
                 </Link>
 
-                <Link to="/login" className="login-btn">
-                    Login
-                </Link>
+                {user ? (
+                    <>
+                        <span className="customer-name">
+                            Hi, {user.full_name.split(' ')[0]}
+                        </span>
 
-                <Link to="/signup" className="signup-btn">
-                    Sign Up
-                </Link>
+                        <button
+                            className="logout-btn"
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <Link to="/login" className="login-btn">
+                            Login
+                        </Link>
 
+                        <Link to="/signup" className="signup-btn">
+                            Sign Up
+                        </Link>
+                    </>
+                )}
             </div>
         </header>
     )
