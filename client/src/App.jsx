@@ -11,6 +11,7 @@ import Signup from './components/Signup'
 import Menu from './components/Menu'
 import About from './components/About'
 import Footer from './components/Footer'
+import Orders from './components/Orders'
 
 function App() {
     const [cart, setCart] = useState([])
@@ -71,7 +72,7 @@ function App() {
             if (existingMeal) {
                 return currentCart.map(item =>
                     item.id === meal.id
-                        ? { ...item, quantity: item.quantity + 1 }
+                        ? { ...item, quantity: Math.min(item.quantity + 1, 99) }
                         : item
                 )
             }
@@ -84,7 +85,7 @@ function App() {
     function increaseQuantity(id) {
         setCart(currentCart => currentCart.map(item =>
             item.id === id
-                ? { ...item, quantity: item.quantity + 1 }
+                ? { ...item, quantity: Math.min(item.quantity + 1, 99) }
                 : item
         ))
     }
@@ -147,6 +148,8 @@ function App() {
                             increaseQuantity={increaseQuantity}
                             decreaseQuantity={decreaseQuantity}
                             removeItem={removeItem}
+                            user={user}
+                            setCart={setCart}
                         />
                     } />
 
@@ -157,6 +160,11 @@ function App() {
 
                     {/* Signup page */}
                     <Route path="/signup" element={<Signup />} />
+
+                    {/* My Orders page */}
+                    <Route path="/orders" element={
+                        <Orders user={user} />
+                    } />
 
                     {/* About page */}
                     <Route path="/about" element={<About />} />

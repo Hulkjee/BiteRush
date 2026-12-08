@@ -2,10 +2,12 @@ const express = require("express");
 const cors = require("cors");
 const session = require("express-session");
 const pgSession = require("connect-pg-simple")(session);
+
 require("dotenv").config();
 
 const pool = require("./db");
 const authRoutes = require("./routes/authRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -39,6 +41,9 @@ app.use(session({
 // Authentication routes
 app.use("/api/auth", authRoutes);
 
+// Order management routes
+app.use("/api/orders", orderRoutes);
+
 // Test route
 app.get("/", (req, res) => {
     res.send("BiteRush API is running!");
@@ -52,6 +57,7 @@ app.get("/api/db-test", async (req, res) => {
         res.json({
             message: "Database connected successfully!"
         });
+
     } catch (error) {
         console.error(error.message);
 
