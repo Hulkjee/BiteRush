@@ -989,3 +989,70 @@ main {
         flex: 1;
     }
 }
+
+/* Discover meals section */
+.discover-section {
+    padding: 50px 5%;
+    background-color: #DEF2F1;
+    text-align: center;
+}
+
+.discover-section h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #17252A;
+}
+
+.discover-section p {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.discover-card {
+    max-width: 350px;
+    margin: 25px auto;
+    background-color: #FEFFFF;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.discover-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.discover-info {
+    padding: 20px;
+}
+
+.discover-info h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #17252A;
+}
+
+.discover-btn {
+    background-color: #2B7A78;
+    color: #FEFFFF;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.discover-btn:hover {
+    background-color: #17252A;
+}
+
+.discover-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.discover-section .api-credit {
+    font-size: 12px;
+    margin-top: 20px;
+}

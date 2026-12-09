@@ -12,6 +12,7 @@ import Menu from './components/Menu'
 import About from './components/About'
 import Footer from './components/Footer'
 import Orders from './components/Orders'
+import DiscoverMeals from './components/DiscoverMeals'
 
 function App() {
     const [cart, setCart] = useState([])
@@ -128,6 +129,7 @@ function App() {
                             <Hero />
                             <Categories />
                             <Meals addToCart={addToCart} />
+                            <DiscoverMeals />
                         </>
                     } />
 
