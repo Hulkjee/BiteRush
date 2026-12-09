@@ -8,6 +8,7 @@ require("dotenv").config();
 const pool = require("./db");
 const authRoutes = require("./routes/authRoutes");
 const orderRoutes = require("./routes/orderRoutes");
+const mealRoutes = require("./routes/mealRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -43,6 +44,9 @@ app.use("/api/auth", authRoutes);
 
 // Order management routes
 app.use("/api/orders", orderRoutes);
+
+// External meal API routes
+app.use("/api/meals", mealRoutes);
 
 // Test route
 app.get("/", (req, res) => {
