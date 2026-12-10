@@ -23,7 +23,7 @@ function App() {
         async function checkUser() {
             try {
                 const response = await fetch(
-                    'http://localhost:5001/api/auth/me',
+                    '/api/auth/me',
                     {
                         credentials: 'include'
                     }
@@ -45,7 +45,7 @@ function App() {
     async function handleLogout() {
         try {
             const response = await fetch(
-                'http://localhost:5001/api/auth/logout',
+                '/api/auth/logout',
                 {
                     method: 'POST',
                     credentials: 'include'

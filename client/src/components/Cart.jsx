@@ -31,7 +31,7 @@ function Cart({
 
         try {
             const response = await fetch(
-                'http://localhost:5001/api/orders',
+                '/api/orders',
                 {
                     method: 'POST',
                     headers: {

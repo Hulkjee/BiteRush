@@ -9,7 +9,7 @@ function Orders({ user }) {
     const [editedItems, setEditedItems] = useState([])
     const [saving, setSaving] = useState(false)
 
-    const apiUrl = 'http://localhost:5001/api/orders'
+    const apiUrl = '/api/orders'
 
     // Get all orders from the database
     async function fetchOrders() {
