@@ -27,12 +27,12 @@ function About() {
                     Browse our menu, choose your favorite meals, add them
                     to your cart and place your order.
                 </p>
-
-                <h2>About This Project</h2>
+              
+                <h2>Why Choose BiteRush?</h2>
                 <p>
-                    BiteRush is a full-stack web development project created
-                    for educational purposes. It simulates an online food
-                    ordering system without real payments or deliveries.
+                    Finding your next meal should be easy. With BiteRush,
+                    you can explore different food options, customize your
+                    order and manage your orders all in one place.
                 </p>
             </div>
         </section>
