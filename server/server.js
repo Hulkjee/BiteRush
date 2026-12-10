@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const session = require("express-session");
 const pgSession = require("connect-pg-simple")(session);
 
@@ -12,12 +13,20 @@ const mealRoutes = require("./routes/mealRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5001;
+const isProduction = process.env.NODE_ENV === "production";
+
+// Production settings
+if (isProduction) {
+    app.set("trust proxy", 1);
+}
 
 // Middleware
-app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true
-}));
+if (!isProduction) {
+    app.use(cors({
+        origin: "http://localhost:5173",
+        credentials: true
+    }));
+}
 
 app.use(express.json());
 
@@ -33,7 +42,7 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        secure: false,
+        secure: isProduction,
         sameSite: "lax",
         maxAge: 24 * 60 * 60 * 1000
     }
@@ -48,28 +57,33 @@ app.use("/api/orders", orderRoutes);
 // External meal API routes
 app.use("/api/meals", mealRoutes);
 
-// Test route
-app.get("/", (req, res) => {
-    res.send("BiteRush API is running!");
+// Handle invalid API routes
+app.use("/api", (req, res) => {
+    res.status(404).json({
+        message: "API route not found."
+    });
 });
 
-// Check the database connection
-app.get("/api/db-test", async (req, res) => {
-    try {
-        await pool.query("SELECT 1");
+// Serve the React frontend in production
+if (isProduction) {
+    const clientPath = path.join(__dirname, "../client/dist");
 
-        res.json({
-            message: "Database connected successfully!"
-        });
+    app.use(express.static(clientPath));
 
-    } catch (error) {
-        console.error(error.message);
+    app.use((req, res, next) => {
+        if (req.method === "GET") {
+            return res.sendFile(
+                path.join(clientPath, "index.html")
+            );
+        }
 
-        res.status(500).json({
-            message: "Database connection failed."
-        });
-    }
-});
+        next();
+    });
+} else {
+    app.get("/", (req, res) => {
+        res.send("BiteRush API is running!");
+    });
+}
 
 // Start the server
 app.listen(PORT, () => {
